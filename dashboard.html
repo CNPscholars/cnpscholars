@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Manish Sir's Classroom</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+    <!-- Top Navigation Bar -->
+    <nav class="dashboard-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <span class="emoji">👨‍🏫</span>
+                <span class="brand-name">Manish Sir</span>
+            </div>
+            <div class="greeting" id="greeting">
+                <span class="wave-emoji">👋</span>
+                <span id="greeting-text">Namaste, Champ!</span>
+            </div>
+        </div>
+        
+        <div class="nav-center">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="quick-search" placeholder="Kuch bhi poocho... (Press / to focus)">
+                <span class="search-hint">Ctrl + K</span>
+            </div>
+        </div>
+        
+        <div class="nav-right">
+            <button class="icon-btn" id="music-toggle" title="Music Player">
+                <span>🎵</span>
+            </button>
+            <button class="icon-btn" id="notifications-btn" title="Notifications">
+                <span>🔔</span>
+                <span class="notification-badge">3</span>
+            </button>
+            <div class="profile-dropdown">
+                <button class="profile-btn" id="profile-btn">
+                    <div class="profile-avatar">
+                        <span id="user-initial">C</span>
+                    </div>
+                    <span id="user-nickname-nav">Champ</span>
+                    <span class="dropdown-arrow">▼</span>
+                </button>
+                <div class="dropdown-menu hidden" id="profile-menu">
+                    <a href="#profile">👤 My Profile</a>
+                    <a href="#settings">⚙️ Settings</a>
+                    <a href="#achievements">🏆 Achievements</a>
+                    <a href="#" onclick="logout()">🚪 Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-menu">
+            <a href="#home" class="menu-item active" data-section="home">
+                <span class="menu-icon">🏠</span>
+                <span class="menu-text">Home</span>
+            </a>
+            <a href="#classroom" class="menu-item" data-section="classroom">
+                <span class="menu-icon">💬</span>
+                <span class="menu-text">Ask Manish Sir</span>
+                <span class="menu-badge">New</span>
+            </a>
+            <a href="#scan" class="menu-item" data-section="scan">
+                <span class="menu-icon">📸</span>
+                <span class="menu-text">Smart Scan</span>
+            </a>
+            <a href="#arena" class="menu-item" data-section="arena">
+                <span class="menu-icon">🎮</span>
+                <span class="menu-text">Knowledge Arena</span>
+            </a>
+            <a href="#leaderboard" class="menu-item" data-section="leaderboard">
+                <span class="menu-icon">🏆</span>
+                <span class="menu-text">Leaderboard</span>
+            </a>
+            <a href="#code-academy" class="menu-item" data-section="code-academy">
+                <span class="menu-icon">💻</span>
+                <span class="menu-text">Code Academy</span>
+            </a>
+            <a href="#my-notes" class="menu-item" data-section="notes">
+                <span class="menu-icon">📚</span>
+                <span class="menu-text">My Notes</span>
+            </a>
+            <a href="#resources" class="menu-item" data-section="resources">
+                <span class="menu-icon">📖</span>
+                <span class="menu-text">Study Resources</span>
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="streak-counter">
+                <span class="streak-icon">🔥</span>
+                <div class="streak-info">
+                    <span class="streak-number" id="streak-days">7</span>
+                    <span class="streak-label">Day Streak!</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content">
+        
+        <!-- HOME SECTION -->
+        <section id="home-section" class="content-section active">
+            <div class="welcome-banner">
+                <div class="banner-content">
+                    <h1>Kaise ho <span id="user-nickname-main">Champ</span>! 😊</h1>
+                    <p class="banner-subtitle">Aaj kya seekhna hai? I'm ready to help you!</p>
+                </div>
+                <div class="banner-illustration">
+                    <div class="manish-sir-character">
+                        <div class="character-bubble">
+                            <p id="rotating-greeting">Chaliye, padhai shuru karte hain! 📚</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="questions-asked">142</span>
+                        <span class="stat-label">Questions Asked</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="study-hours">28h</span>
+                        <span class="stat-label">Study Time</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="arena-wins">12</span>
+                        <span class="stat-label">Arena Wins</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="total-points">2,450</span>
+                        <span class="stat-label">Total Points</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="actions-grid">
+                    <button class="action-card" onclick="navigateTo('classroom')">
+                        <div class="action-icon">💬</div>
+                        <h3>Ask Question</h3>
+                        <p>Type or speak your doubt</p>
+                    </button>
+                    <button class="action-card" onclick="navigateTo('scan')">
+                        <div class="action-icon">📸</div>
+                        <h3>Scan Notes</h3>
+                        <p>Check mistakes instantly</p>
+                    </button>
+                    <button class="action-card" onclick="navigateTo('arena')">
+                        <div class="action-icon">🎮</div>
+                        <h3>Join Battle</h3>
+                        <p>Compete with classmates</p>
+                    </button>
+                    <button class="action-card" onclick="navigateTo('code-academy')">
+                        <div class="action-icon">💻</div>
+                        <h3>Learn Coding</h3>
+                        <p>Python, JavaScript & more</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity">
+                <h2>Recent Activity</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">📸</div>
+                        <div class="activity-content">
+                            <p class="activity-title">Scanned Physics Notes</p>
+                            <p class="activity-time">2 hours ago</p>
+                        </div>
+                        <span class="activity-badge success">✓ Corrected</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">🎮</div>
+                        <div class="activity-content">
+                            <p class="activity-title">Won Chemistry Battle</p>
+                            <p class="activity-time">Yesterday</p>
+                        </div>
+                        <span class="activity-badge win">🏆 +100 pts</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">💬</div>
+                        <div class="activity-content">
+                            <p class="activity-title">Asked about Photosynthesis</p>
+                            <p class="activity-time">2 days ago</p>
+                        </div>
+                        <span class="activity-badge info">📚</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLASSROOM SECTION (Ask Manish Sir) -->
+        <section id="classroom-section" class="content-section">
+            <div class="classroom-header">
+                <h1>Ask Manish Sir 💬</h1>
+                <p>Type, speak, or upload image - main samjha dunga! 😊</p>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Welcome Message -->
+                    <div class="chat-message assistant">
+                        <div class="message-avatar">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23FF6B35'/%3E%3Ccircle cx='35' cy='40' r='5' fill='white'/%3E%3Ccircle cx='65' cy='40' r='5' fill='white'/%3E%3Cpath d='M 30 60 Q 50 75 70 60' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E" alt="Manish Sir">
+                        </div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-sender">Manish Sir</span>
+                                <span class="message-time">Just now</span>
+                            </div>
+                            <div class="message-text">
+                                <p>Namaste <span class="highlight-nickname">Champ</span>! 🙏</p>
+                                <p>Main yahaan hoon tumhari help karne ke liye. Koi bhi doubt ho, befikar pooch lo!</p>
+                                <p><strong>Tum kya kar sakte ho:</strong></p>
+                                <ul>
+                                    <li>📝 Type karke question poocho</li>
+                                    <li>🎤 Voice mein bolo (mic button dabao)</li>
+                                    <li>📸 Screenshot upload karo problem ka</li>
+                                    <li>🖼️ Apne notes ki photo bhejo - main check karunga!</li>
+                                </ul>
+                                <p>Toh bolo, aaj kya seekhna hai? 😊</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator (Hidden by default) -->
+                <div class="typing-indicator hidden" id="typing-indicator">
+                    <div class="message-avatar">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23FF6B35'/%3E%3C/svg%3E" alt="Manish Sir">
+                    </div>
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span class="typing-text">Manish Sir soch rahe hain...</span>
+                </div>
+
+                <!-- Chat Input Area -->
+                <div class="chat-input-area">
+                    <div class="input-tools">
+                        <button class="tool-btn" id="voice-btn" title="Voice Input">
+                            <span>🎤</span>
+                        </button>
+                        <button class="tool-btn" id="image-upload-btn" title="Upload Image">
+                            <span>📷</span>
+                            <input type="file" id="image-upload" accept="image/*" hidden>
+                        </button>
+                        <button class="tool-btn" id="scan-upload-btn" title="Scan Notes">
+                            <span>📸</span>
+                        </button>
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="chat-input" 
+                            placeholder="Apna question yahan likho... (Enter to send, Shift+Enter for new line)"
+                            rows="1"
+                        ></textarea>
+                        <button class="send-btn" id="send-btn">
+                            <span>📤</span>
+                        </button>
+                    </div>
+
+                    <div class="input-suggestions">
+                        <span class="suggestion-chip" onclick="askQuestion('Photosynthesis explain karo')">
+                            🌱 Photosynthesis
+                        </span>
+                        <span class="suggestion-chip" onclick="askQuestion('Pythagoras theorem kya hai?')">
+                            📐 Pythagoras Theorem
+                        </span>
+                        <span class="suggestion-chip" onclick="askQuestion('Ganga river system samjhao')">
+                            🗺️ Ganga River
+                        </span>
+                        <span class="suggestion-chip" onclick="askQuestion('Newton ke laws batao')">
+                            🍎 Newton's Laws
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SMART SCAN SECTION -->
+        <section id="scan-section" class="content-section">
+            <div class="scan-header">
+                <h1>📸 Smart Scan - Notes Check Karo!</h1>
+                <p>Upload your handwritten notes, diagrams, or problems - main check karke mistakes bataunga! ✍️</p>
+            </div>
+
+            <div class="scan-features">
+                <div class="feature-pill">✅ Check Mistakes</div>
+                <div class="feature-pill">📝 Grammar Corrections</div>
+                <div class="feature-pill">🧮 Math Solutions</div>
+                <div class="feature-pill">📄 Convert to PDF</div>
+                <div class="feature-pill">🎨 Convert to PPT</div>
+                <div class="feature-pill">🔍 OCR Text Extract</div>
+            </div>
+
+            <div class="scan-container">
+                <!-- Upload Zone -->
+                <div class="upload-zone" id="upload-zone">
+                    <div class="upload-icon">📸</div>
+                    <h3>Drag & Drop ya Click karo</h3>
+                    <p>Photos, Screenshots, Handwritten Notes, Diagrams - kuch bhi!</p>
+                    <button class="upload-btn" onclick="triggerFileUpload()">
+                        Choose File 📁
+                    </button>
+                    <input type="file" id="scan-file-input" accept="image/*" multiple hidden>
+                    
+                    <div class="upload-options">
+                        <button class="option-btn" onclick="openCamera()">
+                            📷 Open Camera
+                        </button>
+                        <button class="option-btn" onclick="pasteFromClipboard()">
+                            📋 Paste from Clipboard
+                        </button>
+                    </div>
+
+                    <div class="supported-formats">
+                        <small>Supported: JPG, PNG, PDF, HEIC • Max 10MB per file</small>
+                    </div>
+                </div>
+
+                <!-- Preview & Results Area -->
+                <div class="scan-results hidden" id="scan-results">
+                    <div class="results-header">
+                        <h3>Analysis Results 🔍</h3>
+                        <button class="close-results" onclick="closeScanResults()">✕</button>
+                    </div>
+
+                    <div class="results-grid">
+                        <!-- Original Image -->
+                        <div class="result-panel">
+                            <h4>Original Image</h4>
+                            <div class="image-preview">
+                                <img id="original-image" src="" alt="Original">
+                            </div>
+                        </div>
+
+                        <!-- Analysis Panel -->
+                        <div class="result-panel analysis-panel">
+                            <h4>Manish Sir's Analysis 👨‍🏫</h4>
+                            <div class="analysis-content" id="analysis-content">
+                                <div class="loading-analysis">
+                                    <div class="spinner"></div>
+                                    <p>Checking your notes... Thoda wait karo! ⏳</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Extracted Text -->
+                    <div class="extracted-text-panel">
+                        <div class="panel-header">
+                            <h4>📝 Extracted Text (OCR)</h4>
+                            <button class="copy-btn" onclick="copyExtractedText()">
+                                📋 Copy
+                            </button>
+                        </div>
+                        <div class="text-content" id="extracted-text">
+                            <!-- OCR text will appear here -->
+                        </div>
+                    </div>
+
+                    <!-- Corrections & Suggestions -->
+                    <div class="corrections-panel">
+                        <h4>✏️ Corrections & Suggestions</h4>
+                        <div class="corrections-list" id="corrections-list">
+                            <!-- Corrections will be added here -->
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="scan-actions">
+                        <button class="action-btn primary" onclick="downloadAsPDF()">
+                            📄 Download as PDF
+                        </button>
+                        <button class="action-btn secondary" onclick="convertToPPT()">
+                            🎨 Convert to PPT
+                        </button>
+                        <button class="action-btn secondary" onclick="askAboutImage()">
+                            💬 Ask Question About This
+                        </button>
+                        <button class="action-btn secondary" onclick="saveToNotes()">
+                            💾 Save to My Notes
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Camera Modal (Hidden) -->
+                <div class="camera-modal hidden" id="camera-modal">
+                    <div class="camera-container">
+                        <div class="camera-header">
+                            <h3>📷 Camera</h3>
+                            <button class="close-camera" onclick="closeCamera()">✕</button>
+                        </div>
+                        <video id="camera-preview" autoplay playsinline></video>
+                        <canvas id="camera-canvas" hidden></canvas>
+                        <div class="camera-controls">
+                            <button class="camera-btn" onclick="capturePhoto()">
+                                📸 Capture
+                            </button>
+                            <button class="camera-btn secondary" onclick="switchCamera()">
+                                🔄 Switch
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works -->
+            <div class="how-scan-works">
+                <h3>Kaise kaam karta hai? 🤔</h3>
+                <div class="steps-horizontal">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <p>Upload your notes/screenshot</p>
+                    </div>
+                    <div class="step-arrow">→</div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <p>OCR extracts text</p>
+                    </div>
+                    <div class="step-arrow">→</div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <p>I analyze mistakes</p>
+                    </div>
+                    <div class="step-arrow">→</div>
+                    <div class="step-item">
+                        <div class="step-num">4</div>
+                        <p>Get corrections + PDF!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Example Scans -->
+            <div class="example-scans">
+                <h3>Example Scans 📚</h3>
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <img src="https://via.placeholder.com/200x150?text=Math+Notes" alt="Math">
+                        <p>Math Problems ✓</p>
+                    </div>
+                    <div class="example-card">
+                        <img src="https://via.placeholder.com/200x150?text=Diagrams" alt="Diagram">
+                        <p>Science Diagrams ✓</p>
+                    </div>
+                    <div class="example-card">
+                        <img src="https://via.placeholder.com/200x150?text=Essays" alt="Essay">
+                        <p>Essays ✓</p>
+                    </div>
+                    <div class="example-card">
+                        <img src="https://via.placeholder.com/200x150?text=Handwriting" alt="Notes">
+                        <p>Handwritten Notes ✓</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OTHER SECTIONS (Placeholders for now) -->
+        <section id="arena-section" class="content-section">
+            <h1>🎮 Knowledge Arena</h1>
+            <p>Coming in next files...</p>
+        </section>
+
+        <section id="leaderboard-section" class="content-section">
+            <h1>🏆 Leaderboard</h1>
+            <p>Coming in next files...</p>
+        </section>
+
+        <section id="code-academy-section" class="content-section">
+            <h1>💻 Code Academy</h1>
+            <p>Coming in next files...</p>
+        </section>
+
+        <section id="notes-section" class="content-section">
+            <h1>📚 My Notes</h1>
+            <p>Coming in next files...</p>
+        </section>
+
+        <section id="resources-section" class="content-section">
+            <h1>📖 Study Resources</h1>
+            <p>Coming in next files...</p>
+        </section>
+    </main>
+
+    <!-- Meme Motivator (from previous file) -->
+    <div id="meme-motivator" class="meme-popup hidden">
+        <div class="meme-content">
+            <button class="meme-close" onclick="closeMeme()">✕</button>
+            <img id="meme-image" src="" alt="Motivational Meme">
+            <p id="meme-text"></p>
+            <button class="meme-action" onclick="closeMeme()">Chalo, Padhai Karte Hain! 💪</button>
+        </div>
+    </div>
+
+    <!-- Music Player (from previous file) -->
+    <div id="music-player" class="music-player hidden">
+        <!-- Music player HTML from previous file -->
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/dashboard.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/ocr-scanner.js"></script>
+    <script src="js/ai-router.js"></script>
+    <script src="js/meme-motivator.js"></script>
+    <script src="js/music-player.js"></script>
+</body>
+</html>

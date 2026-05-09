@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manish Sir's Classroom - Ask & Learn</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">📚</span>
+                <span class="logo-text">Manish <span class="logo-accent">Sir</span></span>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#subjects" class="nav-link">Subjects</a>
+                <a href="#arena" class="nav-link">Arena</a>
+                <a href="#leaderboard" class="nav-link">Leaderboard</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-outline">Log In</a>
+                <a href="login.html" class="btn btn-primary">Start Learning Free</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span>Free • For Students of Class 6-12</span>
+                </div>
+                <h1 class="hero-title">
+                    Your Personal <span class="gradient-text">Online Teacher</span> is Here
+                </h1>
+                <p class="hero-description">
+                    Ask any question, get instant answers. Scan your notes, compete with classmates, 
+                    and learn coding — all in one place. No fees, no hidden charges.
+                </p>
+                <div class="hero-cta">
+                    <a href="login.html" class="btn btn-primary btn-large">
+                        Start Learning — It's Free
+                        <span class="btn-arrow">→</span>
+                    </a>
+                    <a href="#demo" class="btn btn-ghost">
+                        <span class="play-icon">▶</span>
+                        Watch How It Works
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Students</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="stat-number">50K+</span>
+                        <span class="stat-label">Questions Answered</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="stat-number">4.9⭐</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-header">
+                        <div class="card-avatar">👨‍🏫</div>
+                        <div class="card-info">
+                            <span class="card-name">Manish Sir</span>
+                            <span class="card-status">
+                                <span class="status-dot"></span>
+                                Online now
+                            </span>
+                        </div>
+                    </div>
+                    <div class="hero-chat-preview">
+                        <div class="chat-bubble chat-student">
+                            Sir, photosynthesis kya hai? 🌱
+                        </div>
+                        <div class="chat-bubble chat-teacher">
+                            Great question! Plants sunlight se apna khana banate hain — isse photosynthesis kehte hain. Chalo simple tarike se samajhte hain... 📚
+                        </div>
+                    </div>
+                </div>
+                <!-- Floating elements -->
+                <div class="floating-element float-1">
+                    <span>🔬</span>
+                </div>
+                <div class="floating-element float-2">
+                    <span>📐</span>
+                </div>
+                <div class="floating-element float-3">
+                    <span>🗺️</span>
+                </div>
+                <div class="floating-element float-4">
+                    <span>💻</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Background decoration -->
+        <div class="hero-bg-shapes">
+            <div class="bg-shape shape-1"></div>
+            <div class="bg-shape shape-2"></div>
+            <div class="bg-shape shape-3"></div>
+        </div>
+    </section>
+
+    <!-- ========== TRUST BAR ========== -->
+    <section class="trust-bar">
+        <div class="container">
+            <p class="trust-label">Trusted by students from</p>
+            <div class="trust-logos">
+                <span class="trust-item">CBSE</span>
+                <span class="trust-item">ICSE</span>
+                <span class="trust-item">State Board</span>
+                <span class="trust-item">NCERT</span>
+                <span class="trust-item">JEE Prep</span>
+                <span class="trust-item">NEET Prep</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FEATURES SECTION ========== -->
+    <section id="features" class="section features-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Features</span>
+                <h2 class="section-title">Everything You Need to <span class="gradient-text">Ace Your Exams</span></h2>
+                <p class="section-description">One platform. Multiple ways to learn. Zero cost.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card feature-card-featured">
+                    <div class="feature-icon-wrapper">
+                        <span class="feature-icon">💬</span>
+                    </div>
+                    <h3>Ask Anything</h3>
+                    <p>Type, speak, or upload a photo of your question. Get clear, step-by-step explanations.</p>
+                    <div class="feature-tag">Most Popular</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <span class="feature-icon">📸</span>
+                    </div>
+                    <h3>Smart Scan</h3>
+                    <p>Upload your handwritten notes. Get corrections, improvements, and convert to PDF.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <span class="feature-icon">🎮</span>
+                    </div>
+                    <h3>Knowledge Arena</h3>
+                    <p>Battle classmates in real-time quiz battles. Win points, badges, and bragging rights.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <span class="feature-icon">💻</span>
+                    </div>
+                    <h3>Learn Coding</h3>
+                    <p>Python, JavaScript, AI — learn to code with hands-on practice and real projects.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <span class="feature-icon">🗺️</span>
+                    </div>
+                    <h3>Visual Learning</h3>
+                    <p>Maps, diagrams, flowcharts, and animations make complex topics crystal clear.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <span class="feature-icon">🎵</span>
+                    </div>
+                    <h3>Study Music</h3>
+                    <p>Lo-fi beats, study playlists, and background music to help you focus and enjoy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== -->
+    <section class="section how-it-works-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">How It Works</span>
+                <h2 class="section-title">Start Learning in <span class="gradient-text">3 Simple Steps</span></h2>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">📝</div>
+                    <h3>Create Your Account</h3>
+                    <p>Tell us your name, class, and favorite subjects. Takes 30 seconds. Manish Sir will give you a special nickname!</p>
+                </div>
+
+                <div class="step-connector">
+                    <svg width="60" height="24" viewBox="0 0 60 24">
+                        <path d="M0 12h52" stroke="#00B4D8" stroke-width="2" stroke-dasharray="4 4"/>
+                        <path d="M48 6l8 6-8 6" fill="none" stroke="#00B4D8" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">💬</div>
+                    <h3>Ask & Learn</h3>
+                    <p>Type your doubt, speak it aloud, or upload a photo. Get instant, clear explanations with examples.</p>
+                </div>
+
+                <div class="step-connector">
+                    <svg width="60" height="24" viewBox="0 0 60 24">
+                        <path d="M0 12h52" stroke="#00B4D8" stroke-width="2" stroke-dasharray="4 4"/>
+                        <path d="M48 6l8 6-8 6" fill="none" stroke="#00B4D8" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">🏆</div>
+                    <h3>Compete & Win</h3>
+                    <p>Join Knowledge Arena, battle classmates, climb the leaderboard, and become the class topper!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SUBJECTS SECTION ========== -->
+    <section id="subjects" class="section subjects-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Subjects</span>
+                <h2 class="section-title">Master Every <span class="gradient-text">Subject</span></h2>
+                <p class="section-description">From Science to Coding — we've got you covered.</p>
+            </div>
+
+            <div class="subjects-grid">
+                <div class="subject-card" style="--card-accent: #3B82F6;">
+                    <div class="subject-icon">🔬</div>
+                    <h3>Science</h3>
+                    <p>Physics, Chemistry, Biology — concepts explained with real-world examples.</p>
+                    <ul class="subject-topics">
+                        <li>Light & Optics</li>
+                        <li>Chemical Reactions</li>
+                        <li>Human Body Systems</li>
+                    </ul>
+                    <a href="login.html" class="subject-link">Start Learning →</a>
+                </div>
+
+                <div class="subject-card" style="--card-accent: #8B5CF6;">
+                    <div class="subject-icon">📐</div>
+                    <h3>Mathematics</h3>
+                    <p>Algebra, Geometry, Trigonometry — solved step-by-step with tips and tricks.</p>
+                    <ul class="subject-topics">
+                        <li>Algebraic Equations</li>
+                        <li>Triangles & Circles</li>
+                        <li>Probability & Stats</li>
+                    </ul>
+                    <a href="login.html" class="subject-link">Start Learning →</a>
+                </div>
+
+                <div class="subject-card" style="--card-accent: #10B981;">
+                    <div class="subject-icon">🌍</div>
+                    <h3>Social Studies</h3>
+                    <p>Geography with maps, History with timelines, Civics with real examples.</p>
+                    <ul class="subject-topics">
+                        <li>Indian Geography</li>
+                        <li>Freedom Struggle</li>
+                        <li>Constitution & Rights</li>
+                    </ul>
+                    <a href="login.html" class="subject-link">Start Learning →</a>
+                </div>
+
+                <div class="subject-card" style="--card-accent: #F59E0B;">
+                    <div class="subject-icon">💻</div>
+                    <h3>Coding & Tech</h3>
+                    <p>Python, JavaScript, AI & ML — learn the skills of the future.</p>
+                    <ul class="subject-topics">
+                        <li>Python Basics</li>
+                        <li>Web Development</li>
+                        <li>AI & Machine Learning</li>
+                    </ul>
+                    <a href="login.html" class="subject-link">Start Learning →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== KNOWLEDGE ARENA ========== -->
+    <section id="arena" class="section arena-section">
+        <div class="container">
+            <div class="arena-grid">
+                <div class="arena-content">
+                    <span class="section-badge">🎮 Knowledge Arena</span>
+                    <h2 class="section-title">Challenge Your <span class="gradient-text">Classmates</span></h2>
+                    <p class="section-description">
+                        Think you're the smartest in your class? Prove it! Join real-time quiz battles, 
+                        race against the clock, and climb the leaderboard.
+                    </p>
+
+                    <div class="arena-features-list">
+                        <div class="arena-feature">
+                            <span class="arena-feature-icon">⚡</span>
+                            <div>
+                                <h4>Real-Time Battles</h4>
+                                <p>Compete with 3-5 students simultaneously</p>
+                            </div>
+                        </div>
+                        <div class="arena-feature">
+                            <span class="arena-feature-icon">🎯</span>
+                            <div>
+                                <h4>Topic-Based Quizzes</h4>
+                                <p>Science, Maths, GK — choose your battlefield</p>
+                            </div>
+                        </div>
+                        <div class="arena-feature">
+                            <span class="arena-feature-icon">🏆</span>
+                            <div>
+                                <h4>Leaderboard & Badges</h4>
+                                <p>Earn points, badges, and show off your rank</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="login.html" class="btn btn-primary btn-large">
+                        Join the Arena
+                        <span class="btn-arrow">→</span>
+                    </a>
+                </div>
+
+                <div class="arena-visual">
+                    <div class="arena-preview-card">
+                        <div class="arena-preview-header">
+                            <span class="arena-live-dot"></span>
+                            <span>LIVE BATTLE</span>
+                            <span class="arena-timer">⏱️ 02:34</span>
+                        </div>
+                        <div class="arena-preview-question">
+                            <h4>📋 Question 3 of 5</h4>
+                            <p>"The Gangotri Glacier is the source of which river?"</p>
+                        </div>
+                        <div class="arena-preview-options">
+                            <div class="arena-option correct">A) Ganga ✅</div>
+                            <div class="arena-option">B) Yamuna</div>
+                            <div class="arena-option">C) Brahmaputra</div>
+                            <div class="arena-option wrong">D) Godavari ❌</div>
+                        </div>
+                        <div class="arena-preview-players">
+                            <div class="arena-player">
+                                <div class="player-avatar">👨‍🎓</div>
+                                <span>Rahul</span>
+                                <span class="player-score">850</span>
+                            </div>
+                            <div class="arena-player leader">
+                                <div class="player-avatar">👩‍🎓</div>
+                                <span>Priya</span>
+                                <span class="player-score">920 👑</span>
+                            </div>
+                            <div class="arena-player">
+                                <div class="player-avatar">👨‍🎓</div>
+                                <span>Arjun</span>
+                                <span class="player-score">780</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== LEADERBOARD PREVIEW ========== -->
+    <section id="leaderboard" class="section leaderboard-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">🏆 Leaderboard</span>
+                <h2 class="section-title">Top Performers <span class="gradient-text">This Week</span></h2>
+            </div>
+
+            <div class="leaderboard-preview">
+                <div class="leaderboard-top3">
+                    <div class="lb-position lb-second">
+                        <div class="lb-medal">🥈</div>
+                        <div class="lb-avatar">👩‍🎓</div>
+                        <h4>Priya K.</h4>
+                        <p>Class 10</p>
+                        <span class="lb-points">2,450 pts</span>
+                    </div>
+                    <div class="lb-position lb-first">
+                        <div class="lb-crown">👑</div>
+                        <div class="lb-medal">🥇</div>
+                        <div class="lb-avatar lb-avatar-lg">👨‍🎓</div>
+                        <h4>Rahul S.</h4>
+                        <p>Class 12</p>
+                        <span class="lb-points">3,890 pts</span>
+                        <div class="lb-fire">🔥 ON FIRE</div>
+                    </div>
+                    <div class="lb-position lb-third">
+                        <div class="lb-medal">🥉</div>
+                        <div class="lb-avatar">👨‍🎓</div>
+                        <h4>Arjun M.</h4>
+                        <p>Class 9</p>
+                        <span class="lb-points">2,120 pts</span>
+                    </div>
+                </div>
+
+                <div class="leaderboard-yours">
+                    <div class="lb-yours-content">
+                        <span class="lb-rank">#?</span>
+                        <div class="lb-avatar-placeholder">?</div>
+                        <div>
+                            <h4>This Could Be You!</h4>
+                            <p>Join now and start climbing</p>
+                        </div>
+                        <a href="login.html" class="btn btn-primary btn-small">Start Competing</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECURITY SECTION ========== -->
+    <section class="section security-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">🔒 Security</span>
+                <h2 class="section-title">Your Data is <span class="gradient-text">Sacred to Us</span></h2>
+            </div>
+
+            <div class="security-grid">
+                <div class="security-card">
+                    <span class="security-icon">🛡️</span>
+                    <h4>Bank-Level Encryption</h4>
+                    <p>AES-256 encryption keeps your data safe</p>
+                </div>
+                <div class="security-card">
+                    <span class="security-icon">🚫</span>
+                    <h4>Zero Data Selling</h4>
+                    <p>We NEVER sell or share your information</p>
+                </div>
+                <div class="security-card">
+                    <span class="security-icon">📸</span>
+                    <h4>Photo Privacy</h4>
+                    <p>Selfies are 100% optional and encrypted</p>
+                </div>
+                <div class="security-card">
+                    <span class="security-icon">🔐</span>
+                    <h4>Secure Sessions</h4>
+                    <p>Auto-logout and session protection</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== DEMO / CHAT PREVIEW ========== -->
+    <section id="demo" class="section demo-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">See It In Action</span>
+                <h2 class="section-title">This is How <span class="gradient-text">Manish Sir Teaches</span></h2>
+            </div>
+
+            <div class="demo-chat-container">
+                <div class="demo-chat-window">
+                    <div class="demo-chat-header">
+                        <div class="demo-avatar">👨‍🏫</div>
+                        <div>
+                            <span class="demo-name">Manish Sir</span>
+                            <span class="demo-status"><span class="status-dot"></span> Always online</span>
+                        </div>
+                    </div>
+                    <div class="demo-chat-body">
+                        <div class="demo-msg demo-msg-student">
+                            <span>Sir, why is moon called a natural satellite? 🌙</span>
+                        </div>
+                        <div class="demo-msg demo-msg-teacher">
+                            <span>Amazing question! Think of it like this — Moon is like a loyal friend that keeps orbiting Earth because of gravity. It's "natural" because nature put it there, not humans! Unlike ISRO's satellites that we launch, the Moon has been Earth's companion for billions of years! 🌍</span>
+                        </div>
+                        <div class="demo-msg demo-msg-student">
+                            <span>Can you explain the Ganga river system with a map? 🗺️</span>
+                        </div>
+                        <div class="demo-msg demo-msg-teacher">
+                            <span>Of course! Let me create a visual for you... The Ganga starts from Gangotri Glacier in Uttarakhand, flows through the plains, meets tributaries like Yamuna, Ghaghra, and Kosi, and finally empties into the Bay of Bengal through a massive delta! Beautiful, isn't it? 🌊</span>
+                        </div>
+                    </div>
+                    <div class="demo-chat-footer">
+                        <span class="demo-input-placeholder">Type your question here...</span>
+                        <span class="demo-send-btn">📤</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA SECTION ========== -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <h2>Ready to Transform Your Learning? 🚀</h2>
+                <p>Join 10,000+ students who are acing exams with Manish Sir</p>
+                <a href="login.html" class="btn btn-white btn-large">
+                    Start Learning — It's 100% Free
+                </a>
+                <div class="cta-features">
+                    <span>✅ Free Forever</span>
+                    <span>✅ All Subjects</span>
+                    <span>✅ No Credit Card</span>
+                    <span>✅ Secure</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">
+                        <span class="logo-icon">📚</span>
+                        <span class="logo-text">Manish <span class="logo-accent">Sir</span></span>
+                    </a>
+                    <p>Your trusted online teacher, making education accessible and fun for every Indian student.</p>
+                    <div class="footer-stats">
+                        <div class="footer-stat">
+                            <strong>10K+</strong>
+                            <span>Students</span>
+                        </div>
+                        <div class="footer-stat">
+                            <strong>50K+</strong>
+                            <span>Questions</span>
+                        </div>
+                        <div class="footer-stat">
+                            <strong>100%</strong>
+                            <span>Free</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-links-group">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#subjects">Subjects</a></li>
+                        <li><a href="#arena">Knowledge Arena</a></li>
+                        <li><a href="#leaderboard">Leaderboard</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group">
+                    <h4>Subjects</h4>
+                    <ul>
+                        <li><a href="#">Science</a></li>
+                        <li><a href="#">Mathematics</a></li>
+                        <li><a href="#">Social Studies</a></li>
+                        <li><a href="#">Coding & Tech</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2024 Manish Sir's Classroom. Made with ❤️ for students of India.</p>
+                <div class="footer-tech">
+                    <span>🔒 Secured</span>
+                    <span>⚡ Fast</span>
+                    <span>🆓 Free</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/landing.js"></script>
+    <script src="js/quotes.js"></script>
+</body>
+</html>

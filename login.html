@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Manish Sir's Classroom</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-body">
+    
+    <!-- Meme Motivator (Floating) -->
+    <div id="meme-motivator" class="meme-popup hidden">
+        <div class="meme-content">
+            <button class="meme-close" onclick="closeMeme()">✕</button>
+            <img id="meme-image" src="" alt="Motivational Meme">
+            <p id="meme-text"></p>
+            <button class="meme-action" onclick="closeMeme()">Chalo, Padhai Karte Hain! 💪</button>
+        </div>
+    </div>
+
+    <!-- Music Hover Prompt -->
+    <div id="music-prompt" class="music-hover">
+        <div class="music-icon">🎵</div>
+        <p>Music sunoge kya?</p>
+    </div>
+
+    <!-- Music Player (Hidden initially) -->
+    <div id="music-player" class="music-player hidden">
+        <div class="player-header">
+            <span class="player-title">🎧 Study Vibes</span>
+            <button class="player-minimize" onclick="toggleMusicPlayer()">−</button>
+            <button class="player-close" onclick="closeMusicPlayer()">✕</button>
+        </div>
+        <div class="player-content">
+            <div class="genre-selection" id="genre-selection">
+                <h4>Choose Your Vibe:</h4>
+                <div class="genre-grid">
+                    <button class="genre-btn" data-genre="bhojpuri">🎶 Bhojpuri Beats</button>
+                    <button class="genre-btn" data-genre="punjabi">🎵 Punjabi Vibes</button>
+                    <button class="genre-btn" data-genre="hindi">🎤 Hindi Gen-Z</button>
+                    <button class="genre-btn" data-genre="english">🎸 English Hits</button>
+                    <button class="genre-btn" data-genre="lofi">☕ Lo-fi Study</button>
+                    <button class="genre-btn" data-genre="classical">🎼 Classical Focus</button>
+                </div>
+            </div>
+            <div class="now-playing hidden" id="now-playing">
+                <div class="album-art">🎵</div>
+                <div class="song-info">
+                    <p class="song-title" id="song-title">Loading...</p>
+                    <p class="song-artist" id="song-artist">Artist</p>
+                </div>
+                <div class="player-controls">
+                    <button class="control-btn" onclick="previousSong()">⏮️</button>
+                    <button class="control-btn play-pause" onclick="togglePlay()" id="play-btn">▶️</button>
+                    <button class="control-btn" onclick="nextSong()">⏭️</button>
+                </div>
+                <div class="volume-control">
+                    <span>🔊</span>
+                    <input type="range" min="0" max="100" value="50" id="volume-slider">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Container -->
+    <div class="login-container">
+        
+        <!-- Left Side - Branding -->
+        <div class="login-left">
+            <div class="brand-section">
+                <div class="brand-logo">
+                    <span class="emoji-large">👨‍🏫</span>
+                    <h1>Manish Sir's Classroom</h1>
+                </div>
+                <p class="brand-tagline">Ask & Learn • Compete & Win • Excel Together</p>
+                
+                <!-- Animated Features -->
+                <div class="features-list">
+                    <div class="feature-item">
+                        <span class="feature-icon">📚</span>
+                        <span>Learn All Subjects</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🎮</span>
+                        <span>Knowledge Arena</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📸</span>
+                        <span>Smart Scan Notes</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">💻</span>
+                        <span>Learn Coding</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🎵</span>
+                        <span>Study with Music</span>
+                    </div>
+                </div>
+
+                <!-- Testimonial Carousel -->
+                <div class="testimonial">
+                    <p class="testimonial-text">"Manish Sir made Physics so easy! Scored 98% in boards!"</p>
+                    <p class="testimonial-author">- Priya, Class 12</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Login/Signup Forms -->
+        <div class="login-right">
+            <div class="form-container">
+                
+                <!-- Tab Switcher -->
+                <div class="form-tabs">
+                    <button class="tab-button active" onclick="showLogin()">Login</button>
+                    <button class="tab-button" onclick="showSignup()">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form">
+                    <h2>Welcome Back! 👋</h2>
+                    <p class="form-subtitle">Manish Sir missed you!</p>
+
+                    <div class="form-group">
+                        <label for="login-email">Email or Username</label>
+                        <input type="text" id="login-email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="password-input">
+                            <input type="password" id="login-password" placeholder="Enter password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('login-password')">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="remember-me">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Login 🚀</button>
+
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <button type="button" class="social-btn google-btn">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='20px'%3E%3Cpath fill='%234285F4' d='M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z'/%3E%3Cpath fill='%2334A853' d='M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z'/%3E%3Cpath fill='%23FBBC05' d='M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z'/%3E%3Cpath fill='%23EA4335' d='M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z'/%3E%3C/svg%3E" alt="Google">
+                        Continue with Google
+                    </button>
+                </form>
+
+                <!-- Signup Form (Hidden initially) -->
+                <form id="signup-form" class="auth-form hidden">
+                    <h2>Join the Family! 🎉</h2>
+                    <p class="form-subtitle">Let's get you started in 30 seconds!</p>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="signup-firstname">First Name</label>
+                            <input type="text" id="signup-firstname" placeholder="Rahul" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-lastname">Last Name</label>
+                            <input type="text" id="signup-lastname" placeholder="Sharma" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" placeholder="rahul@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <div class="password-input">
+                            <input type="password" id="signup-password" placeholder="Create strong password" required>
+                            <button type="button" class="toggle-password" onclick="togglePassword('signup-password')">👁️</button>
+                        </div>
+                        <div class="password-strength" id="password-strength">
+                            <div class="strength-bar"></div>
+                            <span class="strength-text">Weak</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="signup-class">Class</label>
+                            <select id="signup-class" required>
+                                <option value="">Select Class</option>
+                                <option value="6">Class 6</option>
+                                <option value="7">Class 7</option>
+                                <option value="8">Class 8</option>
+                                <option value="9">Class 9</option>
+                                <option value="10">Class 10</option>
+                                <option value="11">Class 11</option>
+                                <option value="12">Class 12</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-board">Board</label>
+                            <select id="signup-board" required>
+                                <option value="">Select Board</option>
+                                <option value="cbse">CBSE</option>
+                                <option value="icse">ICSE</option>
+                                <option value="state">State Board</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signup-subjects">Favorite Subjects (Select multiple)</label>
+                        <div class="subject-chips">
+                            <label class="chip-label">
+                                <input type="checkbox" name="subjects" value="science">
+                                <span class="chip">🔬 Science</span>
+                            </label>
+                            <label class="chip-label">
+                                <input type="checkbox" name="subjects" value="maths">
+                                <span class="chip">➗ Maths</span>
+                            </label>
+                            <label class="chip-label">
+                                <input type="checkbox" name="subjects" value="social">
+                                <span class="chip">🌍 Social</span>
+                            </label>
+                            <label class="chip-label">
+                                <input type="checkbox" name="subjects" value="english">
+                                <span class="chip">📝 English</span>
+                            </label>
+                            <label class="chip-label">
+                                <input type="checkbox" name="subjects" value="hindi">
+                                <span class="chip">📖 Hindi</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="terms-agree" required>
+                            <span>I agree to <a href="terms.html">Terms</a> & <a href="privacy.html">Privacy Policy</a></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Create Account 🎯</button>
+
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <button type="button" class="social-btn google-btn">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='20px'%3E%3Cpath fill='%234285F4' d='M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z'/%3E%3Cpath fill='%2334A853' d='M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z'/%3E%3Cpath fill='%23FBBC05' d='M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z'/%3E%3Cpath fill='%23EA4335' d='M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z'/%3E%3C/svg%3E" alt="Google">
+                        Sign Up with Google
+                    </button>
+                </form>
+
+                <!-- Nickname Preview (Shows after signup) -->
+                <div id="nickname-reveal" class="nickname-reveal hidden">
+                    <div class="celebration">🎉</div>
+                    <h2>Welcome to the Family!</h2>
+                    <p class="nickname-intro">Manish Sir has given you a special nickname:</p>
+                    <div class="nickname-display">
+                        <span id="user-nickname">Champ</span>
+                    </div>
+                    <p class="nickname-message">This is what I'll call you from now on! 😊</p>
+                    <button class="submit-btn" onclick="goToDashboard()">Let's Start Learning! 🚀</button>
+                </div>
+
+            </div>
+
+            <!-- Security Badge -->
+            <div class="security-badge">
+                <span class="security-icon">🔒</span>
+                <span>Your data is encrypted and secure</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/login.js"></script>
+    <script src="js/nickname-generator.js"></script>
+    <script src="js/meme-motivator.js"></script>
+    <script src="js/music-player.js"></script>
+    
+</body>
+</html>
